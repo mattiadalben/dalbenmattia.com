@@ -79,7 +79,7 @@ svg { flex-shrink: 0; }
 .project:nth-child(2) { grid-column: span 5; margin-top: 130px; }
 .project:nth-child(3) { grid-column: span 5; }
 .project:nth-child(4) { grid-column: span 7; margin-top: 130px; }
-.project--wide { grid-column: 1/-1; scroll-margin-top: 100px; }
+.project--wide { scroll-margin-top: 100px; }
 .project-image { display: block; position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #303632; padding: 0; text-align: left; }
 .project--wide .project-image { aspect-ratio: 16/9; }
 .project:nth-child(2) .project-image, .project:nth-child(3) .project-image { aspect-ratio: 1/1; }
