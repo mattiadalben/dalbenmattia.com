@@ -60,6 +60,15 @@ const projects = [
     embed: "https://player.vimeo.com/video/1253073095?autopause=0&player_id=0&app_id=58479&autoplay=1",
     size: "project--wide",
   },
+  {
+    number: "06",
+    id: "maisonb-interiors",
+    title: "MaisonB interiors",
+    category: "Store presentation",
+    image: "https://i.ytimg.com/vi/lgQzaLV3VcE/hqdefault.jpg",
+    embed: "https://www.youtube-nocookie.com/embed/lgQzaLV3VcE?autoplay=1&rel=0",
+    size: "project--wide",
+  },
 ];
 
 export default function ProjectShowcase() {
