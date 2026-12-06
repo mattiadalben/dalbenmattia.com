@@ -49,6 +49,17 @@ const projects = [
     embed: "https://www.youtube-nocookie.com/embed/ahg4CTJGpq0?autoplay=1&rel=0",
     size: "project--hero project--panorama",
   },
+  {
+    number: "05",
+    id: "cleopatra-ink",
+    title: "Cleopatra Ink – Ocean Colors",
+    category: "Tattoo cinematic · Playa del Carmen",
+    year: "2026",
+    image:
+      "https://i.vimeocdn.com/video/2234397878-67435be938ccb3f2d388e37d4cfc6fe927dd1cc5ef0869469e24ef719ac9030e-d_1280x720?region=us",
+    embed: "https://player.vimeo.com/video/1253073095?autopause=0&player_id=0&app_id=58479&autoplay=1",
+    size: "project--wide",
+  },
 ];
 
 export default function ProjectShowcase() {
@@ -59,7 +70,7 @@ export default function ProjectShowcase() {
     <>
       <div className="project-grid">
         {projects.map((project) => (
-          <article className={`project ${project.size}`} key={project.number}>
+          <article className={`project ${project.size}`} id={project.id} key={project.number}>
             <button
               type="button"
               className="project-image"
@@ -85,7 +96,7 @@ export default function ProjectShowcase() {
         ))}
       </div>
 
-      <VideoModal video={activeProject} total="04" onClose={closeProject} />
+      <VideoModal video={activeProject} total={String(projects.length).padStart(2, "0")} onClose={closeProject} />
     </>
   );
 }

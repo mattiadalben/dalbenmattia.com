@@ -10,10 +10,10 @@ test("exports a complete homepage without a server", async () => {
   const html = await readFile(path.join(output, "index.html"), "utf8");
   assert.match(html, /<html lang="it">/i);
   assert.match(html, /<title>Dal Ben Mattia — Videomaker<\/title>/i);
-  for (const content of ["MATTIA", "Villa Tania", "Cesaro Mac Import", "Alium Restaurant", "Matteo", "creative@dalbenmattia.com", "Selected work"]) {
+  for (const content of ["MATTIA", "Villa Tania", "Cesaro Mac Import", "Alium Restaurant", "Matteo", "Cleopatra Ink – Ocean Colors", "creative@dalbenmattia.com", "Selected work"]) {
     assert.ok(html.includes(content), `Missing public content: ${content}`);
   }
-  for (const anchor of ["work", "profile", "expertise", "contact"]) {
+  for (const anchor of ["work", "cleopatra-ink", "profile", "expertise", "contact"]) {
     assert.ok(html.includes(`id="${anchor}"`), `Missing navigation target: ${anchor}`);
   }
   assert.match(html, /https:\/\/dalbenmattia\.com\/og\.png/);

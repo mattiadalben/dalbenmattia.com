@@ -21,13 +21,13 @@ export default function Home() {
       <a className="skip-link" href="#work">Vai ai lavori</a>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Dal Ben Mattia, home"><Brand /></a>
-        <nav aria-label="Navigazione principale"><a href="#work">Lavori <sup>04</sup></a><a href="#profile">Profilo</a><a href="#expertise">Approccio</a></nav>
+        <nav aria-label="Navigazione principale"><a href="#work">Lavori <sup>05</sup></a><a href="#profile">Profilo</a><a href="#expertise">Approccio</a></nav>
         <a className="header-cta" href="#contact">Parliamone <ArrowUpRight size={18} /></a>
         <MobileMenu />
       </header>
       <Hero />
       <section className="work" id="work" aria-labelledby="work-title">
-        <div className="section-top"><p className="kicker"><span className="status-dot" /> Selected work</p><p className="kicker">01 — 04 <ArrowDown size={16} /></p></div>
+        <div className="section-top"><p className="kicker"><span className="status-dot" /> Selected work</p><p className="kicker">01 — 05 <ArrowDown size={16} /></p></div>
         <div className="section-heading"><h2 id="work-title">Storie da<br /><span className="muted">guardare.</span></h2><p>Brand, luoghi, persone.<br />Film con un punto di vista,<br />dall'idea all'ultimo frame.</p></div>
         <ProjectShowcase />
       </section>
