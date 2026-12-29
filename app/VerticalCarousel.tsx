@@ -65,23 +65,44 @@ const verticalStories = [
   },
 ];
 
+// Presentation times of the five stills in venezia-sequenza.webp, in seconds.
+const cuts = [0.92, 6.56, 9.44, 14.96, 23.48];
+
+export function FilmSequence() {
+  const film = verticalStories[1];
+  const [active, setActive] = useState<ModalVideo | null>(null);
+  const close = useCallback(() => setActive(null), []);
+  return (
+    <figure className="sequence">
+      <div className="sequence-frames">
+        <img src="/venezia-sequenza.webp" alt="" width="1390" height="332" loading="lazy" />
+        {cuts.map((startAt) => (
+          <button key={startAt} type="button" onClick={() => setActive({ ...film, startAt })}
+            aria-label={`Guarda ${film.title} da ${startAt.toLocaleString("it-IT")} secondi`}>
+            <Play size={18} fill="currentColor" />
+          </button>
+        ))}
+      </div>
+      <figcaption><span>De’Longhi Rivelia, Venezia</span><span><Play size={10} fill="currentColor" /> Scegli un fotogramma</span></figcaption>
+      <VideoModal video={active} total="06" onClose={close} />
+    </figure>
+  );
+}
+
 export default function VerticalCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeStory, setActiveStory] = useState<ModalVideo | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [position, setPosition] = useState({ start: true, end: false, first: 1 });
+  const [position, setPosition] = useState({ start: true, end: false });
   const closeStory = useCallback(() => setActiveStory(null), []);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     const update = () => {
-      const item = track.firstElementChild as HTMLElement | null;
-      const itemWidth = (item?.offsetWidth ?? 280) + 20;
       setPosition({
         start: track.scrollLeft < 4,
         end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 4,
-        first: Math.min(verticalStories.length, Math.round(track.scrollLeft / itemWidth) + 1),
       });
     };
     update();
@@ -96,7 +117,7 @@ export default function VerticalCarousel() {
     if (!track) return;
     const item = track.firstElementChild as HTMLElement | null;
     track.scrollBy({
-      left: direction * ((item?.offsetWidth ?? 280) + 20),
+      left: direction * ((item?.offsetWidth ?? 230) + 20),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
@@ -104,8 +125,8 @@ export default function VerticalCarousel() {
   return (
     <section className="vertical-stories" aria-labelledby="vertical-title">
       <div className="vertical-heading">
-        <div><p className="kicker">Vertical stories / 9:16</p><h2 id="vertical-title">Piccolo formato.<br /><em>Grande visione.</em></h2></div>
-        <div className="vertical-controls">
+        <h2 className="collection-title" id="vertical-title">Vertical stories</h2>
+        <div className="vertical-controls" hidden={position.start && position.end}>
           <button type="button" onClick={() => move(-1)} disabled={position.start} aria-label="Contenuto precedente" title="Contenuto precedente"><ArrowLeft size={20} /></button>
           <button type="button" onClick={() => move(1)} disabled={position.end} aria-label="Contenuto successivo" title="Contenuto successivo"><ArrowRight size={20} /></button>
         </div>
@@ -129,7 +150,6 @@ export default function VerticalCarousel() {
           </article>
         ))}
       </div>
-      <div className="vertical-footer"><span>Fashion · Product · Social</span><span>{String(position.first).padStart(2, "0")} / 06</span></div>
       <VideoModal video={activeStory} total="06" onClose={closeStory} />
     </section>
   );
