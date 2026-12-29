@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import StillButton from "./StillButton";
 import VideoModal, { type ModalVideo } from "./VideoModal";
 
 const verticalStories = [
@@ -68,7 +69,6 @@ const verticalStories = [
 export default function VerticalCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeStory, setActiveStory] = useState<ModalVideo | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
   const [position, setPosition] = useState({ start: true, end: false });
   const closeStory = useCallback(() => setActiveStory(null), []);
 
@@ -110,18 +110,12 @@ export default function VerticalCarousel() {
       <div className="vertical-track" ref={trackRef} aria-label="Video verticali">
         {verticalStories.map((story) => (
           <article className="vertical-card" key={story.number}>
-            <button type="button" className="vertical-image"
-              onClick={() => { setPreview(null); setActiveStory(story); }}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse" && story.videoSrc && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPreview(story.number);
-              }}
-              onPointerLeave={() => setPreview(null)}
-              aria-label={`Guarda ${story.title}`}>
-              <img src={story.image} alt={`Frame da ${story.title}`} loading="lazy" decoding="async" />
-              {preview === story.number && story.videoSrc && <video src={story.videoSrc} poster={story.image} autoPlay muted loop playsInline preload="none" aria-hidden="true" />}
+            <StillButton className="vertical-image" sheet={`/stills-${story.number}.webp`} shots={5}
+              aria-label={`Guarda ${story.title}`} onClick={() => setActiveStory(story)}>
+              <img src={story.image} alt="" loading="lazy" decoding="async" draggable={false} />
               <span className="vertical-number">{story.number} / 06</span>
               <span className="vertical-play-icon" aria-hidden="true"><Play size={16} fill="currentColor" /></span>
-            </button>
+            </StillButton>
             <div className="vertical-meta"><h3>{story.title}</h3><p>{story.category}</p></div>
           </article>
         ))}

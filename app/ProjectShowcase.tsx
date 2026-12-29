@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import StillButton from "./StillButton";
 import VideoModal, { type ModalVideo } from "./VideoModal";
 
 const projects = [
@@ -128,7 +129,8 @@ export default function ProjectShowcase() {
           {projects.map((project, index) => {
             const current = index === selected;
             return (
-              <button key={project.id} type="button" className="film-panel"
+              <StillButton key={project.id} className="film-panel" shots={4}
+                sheet={current ? `/film-${project.number}.webp` : undefined}
                 aria-current={current ? "true" : undefined}
                 aria-label={`${current ? "Guarda" : "Seleziona"} ${project.title}`}
                 onClick={event => {
@@ -145,7 +147,7 @@ export default function ProjectShowcase() {
                   <span className="film-detail">{project.category}{project.year && " · " + project.year}</span>
                 </span>
                 <span className="play-disc" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
-              </button>
+              </StillButton>
             );
           })}
         </div>

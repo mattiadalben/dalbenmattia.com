@@ -141,9 +141,24 @@ svg { flex-shrink: 0; }
 .vertical-track { display: flex; gap: 20px; overflow-x: auto; padding: 0 var(--space) 20px; scroll-padding-inline: var(--space); scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #a3aaa0 transparent; }
 .vertical-card { flex: 0 0 min(clamp(215px,16vw,280px),59vw); min-width: 0; scroll-snap-align: start; }
 .vertical-image { position: relative; display: block; width: 100%; aspect-ratio: 9/16; overflow: hidden; padding: 0; background: #2e3430; color: var(--white); text-align: left; }
-.vertical-image img, .vertical-image video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-.vertical-image video { position: absolute; inset: 0; }
-.vertical-image:hover img { transform: scale(1.04); }
+.vertical-image img { width: 100%; height: 100%; object-fit: cover; }
+.vertical-image .vertical-number, .vertical-image .vertical-play-icon { pointer-events: none; }
+.film-panel[aria-current] :is(.film-caption,.film-number,.film-spine,.play-disc) { pointer-events: none; }
+.film-panel:has(.cover-maisonb-interiors) .still-stack { bottom: var(--caption-height); }
+.still img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.film-panel .still { container-type: size; overflow: hidden; }
+.film-panel .still img { width: max(100cqw,177.778cqh); height: max(100cqh,56.25cqw); position: relative; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+
+.still-stack { display: block; position: absolute; inset: 0; overflow: hidden; scrollbar-width: none; }
+.still-stack::-webkit-scrollbar { display: none; }
+.still { display: block; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.still-index { z-index: 3; display: flex; position: absolute; inset: 8px 10px auto; gap: 4px; pointer-events: none; }
+.still-index span { flex: 1; background: #ffffff80; height: 2px; box-shadow: 0 1px 3px #0005; }
+.still-index span[data-current=true] { background: var(--accent); }
+.vertical-image .vertical-number { top: 20px; left: 10px; }
+@media (any-pointer: coarse) {
+  .still-stack { overflow-y: auto; scroll-snap-type: y mandatory; }
+}
 .vertical-number { position: absolute; top: 15px; left: 15px; background: var(--carbon); padding: 4px 8px; font: 12px monospace; z-index: 2; }
 .vertical-play-icon { position: absolute; right: 15px; bottom: 15px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--carbon); z-index: 2; }
 .vertical-meta { padding-top: 14px; }
