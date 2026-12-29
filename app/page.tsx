@@ -1,6 +1,6 @@
 import { ArrowUpRight, Plus } from "lucide-react";
 import ProjectShowcase from "./ProjectShowcase";
-import VerticalCarousel, { FilmSequence } from "./VerticalCarousel";
+import VerticalCarousel from "./VerticalCarousel";
 import Hero from "./Hero";
 import MobileMenu from "./MobileMenu";
 
@@ -36,7 +36,6 @@ export default function Home() {
           <p className="kicker">Dietro la camera</p>
           <h2 id="profile-title">Mattia Dal Ben</h2>
           <p className="bio">Sono un videomaker indipendente della provincia di Venezia. Giro e monto spot, video di eventi e film di matrimonio, in Italia e all’estero.</p>
-          <FilmSequence />
         </section>
         <section id="expertise" aria-labelledby="expertise-title">
           <h2 className="kicker" id="expertise-title">Come lavoro</h2>

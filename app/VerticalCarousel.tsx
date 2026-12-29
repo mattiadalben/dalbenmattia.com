@@ -65,30 +65,6 @@ const verticalStories = [
   },
 ];
 
-// Presentation times of the five stills in venezia-sequenza.webp, in seconds.
-const cuts = [0.92, 6.56, 9.44, 14.96, 23.48];
-
-export function FilmSequence() {
-  const film = verticalStories[1];
-  const [active, setActive] = useState<ModalVideo | null>(null);
-  const close = useCallback(() => setActive(null), []);
-  return (
-    <figure className="sequence">
-      <div className="sequence-frames">
-        <img src="/venezia-sequenza.webp" alt="" width="1390" height="332" loading="lazy" />
-        {cuts.map((startAt) => (
-          <button key={startAt} type="button" onClick={() => setActive({ ...film, startAt })}
-            aria-label={`Guarda ${film.title} da ${startAt.toLocaleString("it-IT")} secondi`}>
-            <Play size={18} fill="currentColor" />
-          </button>
-        ))}
-      </div>
-      <figcaption><span>De’Longhi Rivelia, Venezia</span><span><Play size={10} fill="currentColor" /> Scegli un fotogramma</span></figcaption>
-      <VideoModal video={active} total="06" onClose={close} />
-    </figure>
-  );
-}
-
 export default function VerticalCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeStory, setActiveStory] = useState<ModalVideo | null>(null);

@@ -152,16 +152,6 @@ svg { flex-shrink: 0; }
 .studio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8vw; padding: clamp(36px,4.2vw,76px) var(--space); }
 .studio .kicker { color: #b7bfba; margin-bottom: 22px; font-size: 12px; }
 .bio { margin-top: 14px; max-width: 51ch; font-size: clamp(16px,1.23vw,21px); color: #d3d6d3; line-height: 1.48; text-wrap: pretty; }
-.sequence { margin: 24px 0 0; max-width: 660px; }
-.sequence-frames { position: relative; display: grid; grid-template-columns: repeat(5,1fr); gap: calc(100% * 10 / 1390); aspect-ratio: 1390 / 332; }
-.sequence-frames img { position: absolute; inset: 0; width: 100%; height: auto; }
-.sequence-frames button { position: relative; display: grid; place-items: center; color: var(--accent); background: transparent; padding: 0; transition: background .2s; }
-.sequence-frames svg { opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
-.sequence-frames button:is(:hover,:focus-visible) { background: #10121066; box-shadow: inset 0 -3px var(--accent); outline-offset: 0; }
-.sequence-frames button:is(:hover,:focus-visible) svg { opacity: 1; transform: none; }
-.sequence figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 9px; gap: 6px; color: #abb2ae; font-size: 12px; }
-.sequence figcaption span:last-child { display: flex; gap: 6px; align-items: center; color: var(--white); }
-.sequence figcaption svg { color: var(--accent); }
 .expertise-list details { border-top: 1px solid var(--line); }
 .expertise-list details:last-child { border-bottom: 1px solid var(--line); }
 .expertise-list summary { display: grid; grid-template-columns: 24px 1fr 19px; align-items: center; gap: 12px; cursor: pointer; padding: clamp(14px,1.23vw,22px) 0; list-style: none; font-size: clamp(18px,1.72vw,32px); line-height: 1.22; }
@@ -263,7 +253,6 @@ footer > p { font-size: 12px; color: var(--muted); }
   .vertical-controls button { width: 40px; height: 40px; }
   .studio { grid-template-columns: minmax(0,1fr); gap: 34px; }
   .studio .kicker { margin-bottom: 15px; }
-  .sequence { max-width: 500px; }
   .contact { flex-direction: column; align-items: start; gap: 12px; }
   .email { font-size: 6.35vw; }
   .phone { font-size: 16px; }
@@ -286,7 +275,6 @@ footer > p { font-size: 12px; color: var(--muted); }
   .hero-film-label { font-size: 10px; }
   .hero-film { gap: 8px; }
   .collection-title { font-size: 25px; }
-  .sequence figcaption { font-size: 10px; }
   .hero-topline .kicker { font-size: 10px; }
 }
 @media(prefers-reduced-motion:reduce) {
