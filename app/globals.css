@@ -81,7 +81,27 @@ svg { flex-shrink: 0; }
 .film-panel[aria-current] { flex-grow: 6.5; }
 .film-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cover-matteo-melody { height: 136%; top: -18%; }
-.cover-maisonb-interiors { height: 134%; top: -17%; }
+.cover-maisonb-interiors { object-position: 84% center; }
+.film-panel[aria-current]:has(.cover-maisonb-interiors) {
+  --caption-height: clamp(76px, 6.5vw, 122px);
+  background: #202321;
+}
+.film-panel[aria-current] .cover-maisonb-interiors {
+  height: calc(100% - var(--caption-height));
+  object-fit: contain;
+  object-position: center;
+}
+.film-panel[aria-current]:has(.cover-maisonb-interiors)::before { background: linear-gradient(#0006, transparent 24%); }
+.film-panel[aria-current]:has(.cover-maisonb-interiors) .film-caption {
+  bottom: 0;
+  height: var(--caption-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.film-panel[aria-current]:has(.cover-maisonb-interiors) .film-title { font-size: clamp(20px, 2.25vw, 44px); }
+.film-panel[aria-current]:has(.cover-maisonb-interiors) .film-detail { margin-top: 5px; }
+.film-panel[aria-current]:has(.cover-maisonb-interiors) .play-disc { bottom: calc((var(--caption-height) - var(--film-play)) / 2); }
 .film-panel::before, .film-panel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .film-panel::before { background: linear-gradient(180deg, #0006, transparent 26%, transparent 46%, #000c); }
 .film-panel::after { background: #080b0bcc; opacity: .46; transition: opacity .35s; }
@@ -258,6 +278,8 @@ footer > p { font-size: 12px; color: var(--muted); }
   .section-heading > p br { display: none; }
   .film-gallery { --film-inset: 17px; --film-play: 45px; }
   .film-strip { height: auto; aspect-ratio: 1.26; max-height: 390px; width: 100%; }
+  .film-strip:has(.film-panel[aria-current] .cover-maisonb-interiors) { aspect-ratio: auto; height: auto; max-height: none; }
+  .film-panel[aria-current] .cover-maisonb-interiors { position: static; aspect-ratio: 16/9; height: auto; margin-bottom: var(--caption-height); }
   .film-panel:not([aria-current]) { display: none; }
   .film-panel[aria-current] .film-cover { animation: film-dissolve .35s ease-out; }
   @keyframes film-dissolve { from { opacity: .5; } to { opacity: 1; } }

@@ -60,7 +60,7 @@ const projects = [
     id: "maisonb-interiors",
     title: "MaisonB interiors",
     category: "Store presentation",
-    image: "https://i.ytimg.com/vi/lgQzaLV3VcE/hqdefault.jpg",
+    image: "https://i.ytimg.com/vi/lgQzaLV3VcE/maxresdefault.jpg?v=20261229",
     embed: "https://www.youtube-nocookie.com/embed/lgQzaLV3VcE?autoplay=1&rel=0",
   },
 ];
